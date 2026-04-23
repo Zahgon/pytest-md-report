@@ -16,179 +16,15 @@ from ._style_filter import col_separator_style_filter, style_filter
 
 
 def zero_to_nullstr(value: Any) -> Any:
-    if value == 0:
-        return ""
-
-    return value
+    pass
 
 
 def pytest_addoption(parser: Parser) -> None:
-    group = parser.getgroup("md report", "generate test outcomes report with markdown table format")
-
-    group.addoption(
-        Option.MD_REPORT.cmdoption_str,
-        action="store_true",
-        default=None,
-        help=Option.MD_REPORT.help_msg
-        + HelpMsg.EXTRA_MSG_TEMPLATE.format(Option.MD_REPORT.envvar_str),
-    )
-    group.addoption(
-        Option.MD_REPORT_VERBOSE.cmdoption_str,
-        metavar="VERBOSITY_LEVEL",
-        type=int,
-        default=None,
-        help=Option.MD_REPORT_VERBOSE.help_msg
-        + HelpMsg.EXTRA_MSG_TEMPLATE.format(Option.MD_REPORT_VERBOSE.envvar_str),
-    )
-    group.addoption(
-        Option.MD_REPORT_OUTPUT.cmdoption_str,
-        metavar="FILEPATH",
-        default=None,
-        help=Option.MD_REPORT_OUTPUT.help_msg
-        + HelpMsg.EXTRA_MSG_TEMPLATE.format(Option.MD_REPORT_OUTPUT.envvar_str),
-    )
-    group.addoption(
-        Option.MD_REPORT_TEE.cmdoption_str,
-        action="store_true",
-        default=None,
-        help=Option.MD_REPORT_TEE.help_msg
-        + HelpMsg.EXTRA_MSG_TEMPLATE.format(Option.MD_REPORT_TEE.envvar_str),
-    )
-    group.addoption(
-        Option.MD_REPORT_COLOR.cmdoption_str,
-        choices=[policy.value for policy in ColorPolicy],
-        default=None,
-        help=Option.MD_REPORT_COLOR.help_msg
-        + HelpMsg.EXTRA_MSG_TEMPLATE.format(Option.MD_REPORT_COLOR.envvar_str),
-    )
-    group.addoption(
-        Option.MD_REPORT_MARGIN.cmdoption_str,
-        metavar="MARGIN",
-        type=int,
-        default=None,
-        help=Option.MD_REPORT_MARGIN.help_msg
-        + HelpMsg.EXTRA_MSG_TEMPLATE.format(Option.MD_REPORT_MARGIN.envvar_str),
-    )
-    group.addoption(
-        Option.MD_REPORT_ZEROS.cmdoption_str,
-        choices=ZerosRender.LIST,
-        default=None,
-        help=Option.MD_REPORT_ZEROS.help_msg
-        + HelpMsg.EXTRA_MSG_TEMPLATE.format(Option.MD_REPORT_ZEROS.envvar_str),
-    )
-    group.addoption(
-        Option.MD_REPORT_SUCCESS_COLOR.cmdoption_str,
-        default=None,
-        help=Option.MD_REPORT_SUCCESS_COLOR.help_msg
-        + HelpMsg.EXTRA_MSG_TEMPLATE.format(Option.MD_REPORT_SUCCESS_COLOR.envvar_str),
-    )
-    group.addoption(
-        Option.MD_REPORT_SKIP_COLOR.cmdoption_str,
-        default=None,
-        help=Option.MD_REPORT_SKIP_COLOR.help_msg
-        + HelpMsg.EXTRA_MSG_TEMPLATE.format(Option.MD_REPORT_SKIP_COLOR.envvar_str),
-    )
-    group.addoption(
-        Option.MD_REPORT_ERROR_COLOR.cmdoption_str,
-        default=None,
-        help=Option.MD_REPORT_ERROR_COLOR.help_msg
-        + HelpMsg.EXTRA_MSG_TEMPLATE.format(Option.MD_REPORT_ERROR_COLOR.envvar_str),
-    )
-    group.addoption(
-        Option.MD_REPORT_FLAVOR.cmdoption_str,
-        choices=[flavor.value for flavor in MarkdownFlavor],
-        default=None,
-        help=Option.MD_REPORT_FLAVOR.help_msg
-        + HelpMsg.EXTRA_MSG_TEMPLATE.format(Option.MD_REPORT_FLAVOR.envvar_str),
-    )
-    group.addoption(
-        Option.MD_EXCLUDE_OUTCOMES.cmdoption_str,
-        nargs="+",
-        default=[],
-        help=Option.MD_EXCLUDE_OUTCOMES.help_msg
-        + HelpMsg.EXTRA_MSG_TEMPLATE.format(Option.MD_EXCLUDE_OUTCOMES.envvar_str),
-    )
-
-    parser.addini(
-        Option.MD_REPORT.inioption_str,
-        type="bool",
-        default=False,
-        help=Option.MD_REPORT.help_msg,
-    )
-    parser.addini(
-        Option.MD_REPORT_VERBOSE.inioption_str,
-        default=None,
-        help=Option.MD_REPORT_VERBOSE.help_msg,
-    )
-    parser.addini(
-        Option.MD_REPORT_COLOR.inioption_str,
-        default=None,
-        help=Option.MD_REPORT_COLOR.help_msg,
-    )
-    parser.addini(
-        Option.MD_REPORT_OUTPUT.inioption_str,
-        default=None,
-        help=Option.MD_REPORT_OUTPUT.help_msg,
-    )
-    parser.addini(
-        Option.MD_REPORT_TEE.inioption_str,
-        default=None,
-        help=Option.MD_REPORT_TEE.help_msg,
-    )
-    parser.addini(
-        Option.MD_REPORT_MARGIN.inioption_str,
-        default=None,
-        help=Option.MD_REPORT_MARGIN.help_msg,
-    )
-    parser.addini(
-        Option.MD_REPORT_ZEROS.inioption_str,
-        default=None,
-        help=Option.MD_REPORT_ZEROS.help_msg,
-    )
-    parser.addini(
-        Option.MD_REPORT_SUCCESS_COLOR.inioption_str,
-        default=None,
-        help=Option.MD_REPORT_SUCCESS_COLOR.help_msg,
-    )
-    parser.addini(
-        Option.MD_REPORT_SKIP_COLOR.inioption_str,
-        default=None,
-        help=Option.MD_REPORT_SKIP_COLOR.help_msg,
-    )
-    parser.addini(
-        Option.MD_REPORT_ERROR_COLOR.inioption_str,
-        default=None,
-        help=Option.MD_REPORT_ERROR_COLOR.help_msg,
-    )
-    parser.addini(
-        Option.MD_REPORT_FLAVOR.inioption_str,
-        default=None,
-        help=Option.MD_REPORT_FLAVOR.help_msg,
-    )
-    parser.addini(
-        Option.MD_EXCLUDE_OUTCOMES.inioption_str,
-        type="args",
-        default=[],
-        help=Option.MD_EXCLUDE_OUTCOMES.help_msg,
-    )
+    pass
 
 
 def is_make_md_report(config: Config) -> bool:
-    if config.option.help:
-        return False
-
-    make_report: Optional[bool] = config.option.md_report
-
-    if make_report is None:
-        make_report = _to_bool(os.environ.get(Option.MD_REPORT.envvar_str))
-
-    if make_report is None:
-        make_report = _to_bool(config.getini(Option.MD_REPORT.inioption_str))
-
-    if make_report is None:
-        return False
-
-    return make_report
+    pass
 
 
 def is_apply_ansi_escape_to_file(color_policy: ColorPolicy, is_output_file: bool) -> bool:
@@ -221,11 +57,7 @@ def _is_travis_ci() -> bool:
 
 def _is_appveyor_ci() -> bool:
     # https://www.appveyor.com/docs/environment-variables/
-    APPVEYOR = os.environ.get("APPVEYOR")
-    if not APPVEYOR:
-        return False
-
-    return APPVEYOR.lower() == "true"
+    pass
 
 
 def _to_int(value: Any) -> Optional[int]:
@@ -238,12 +70,7 @@ def _to_int(value: Any) -> Optional[int]:
 
 
 def _to_bool(value: Any) -> Optional[bool]:
-    try:
-        return Bool(value, strict_level=StrictLevel.MIN).convert()
-    except TypeConversionError:
-        pass
-
-    return None
+    pass
 
 
 def retrieve_verbosity_level(config: Config) -> int:
@@ -266,50 +93,15 @@ def retrieve_verbosity_level(config: Config) -> int:
 
 
 def retrieve_output_filepath(config: Config) -> Optional[str]:
-    output_filepath: Optional[str] = config.option.md_report_output
-
-    if not output_filepath:
-        output_filepath = os.environ.get(Option.MD_REPORT_OUTPUT.envvar_str)
-
-    if not output_filepath:
-        value = config.getini(Option.MD_REPORT_OUTPUT.inioption_str)
-        if value is None:
-            return None
-        else:
-            return str(value)
-
-    return output_filepath
+    pass
 
 
 def retrieve_tee(config: Config) -> bool:
-    tee: Optional[bool] = config.option.md_report_tee
-
-    if tee is None:
-        envvar_str = os.environ.get(Option.MD_REPORT_TEE.envvar_str)
-        if envvar_str is not None:
-            tee = bool(envvar_str)
-
-    if tee is None:
-        inioption_str = config.getini(Option.MD_REPORT_TEE.inioption_str)
-        if inioption_str is not None:
-            tee = bool(inioption_str)
-
-    return tee if tee is not None else False
+    pass
 
 
 def retrieve_md_flavor(config: Config) -> MarkdownFlavor:
-    md_flavor = config.option.md_report_flavor
-
-    if not md_flavor:
-        md_flavor = os.environ.get(Option.MD_REPORT_FLAVOR.envvar_str)
-
-    if not md_flavor:
-        md_flavor = config.getini(Option.MD_REPORT_FLAVOR.inioption_str)
-
-    if not md_flavor:
-        return Default.MARKDOWN_FLAVOR
-
-    return normalize_md_flavor(str(md_flavor))
+    pass
 
 
 def retrieve_exclude_outcomes(config: Config) -> list[str]:
@@ -340,18 +132,7 @@ def retrieve_exclude_outcomes(config: Config) -> list[str]:
 
 
 def retrieve_color_policy(config: Config) -> ColorPolicy:
-    color_policy = config.option.md_report_color
-
-    if not color_policy:
-        color_policy = os.environ.get(Option.MD_REPORT_COLOR.envvar_str)
-
-    if not color_policy:
-        color_policy = config.getini(Option.MD_REPORT_COLOR.inioption_str)
-
-    if not color_policy:
-        return Default.COLOR_POLICY
-
-    return ColorPolicy[str(color_policy).upper()]
+    pass
 
 
 def retrieve_report_margin(config: Config) -> int:
@@ -403,10 +184,7 @@ def retrieve_report_results_color(config: Config, color_option: Option, default:
 
 
 def _normalize_stat_name(name: str) -> str:
-    if name == "error":
-        return "errors"
-
-    return name
+    pass
 
 
 def retrieve_stat_count_map(reporter: TerminalReporter) -> dict[str, int]:
@@ -557,60 +335,4 @@ def extract_file_color_policy(
 
 
 def pytest_unconfigure(config: Config) -> None:
-    if not is_make_md_report(config):
-        return
-
-    reporter = config.pluginmanager.get_plugin("terminalreporter")
-    if reporter is None:
-        return
-
-    stat_count_map = retrieve_stat_count_map(reporter)
-    is_tee = retrieve_tee(config)
-    output_filepath = retrieve_output_filepath(config)
-    color_policy = retrieve_color_policy(config)
-    md_flavor = retrieve_md_flavor(config)
-
-    is_output_term = is_tee or not output_filepath
-    is_output_file = is_not_null_string(output_filepath)
-    term_color_policy = color_policy
-    file_color_policy = extract_file_color_policy(color_policy, is_output_file, md_flavor)
-
-    apply_ansi_escape_to_file = is_apply_ansi_escape_to_file(color_policy, is_output_file)
-    apply_ansi_escape_to_term = is_apply_ansi_escape_to_term(color_policy)
-    term_report = None
-    if is_output_term:
-        term_report = make_md_report(
-            config,
-            reporter,
-            stat_count_map,
-            color_policy=term_color_policy,
-            apply_ansi_escape=apply_ansi_escape_to_term,
-            md_flavor=md_flavor,
-        )
-        reporter._tw.write(term_report)
-
-    if not is_output_file:
-        return
-
-    file_report = term_report
-    gen_report_for_file_output = any(
-        [
-            not file_report,
-            file_color_policy != term_color_policy,
-            apply_ansi_escape_to_file != apply_ansi_escape_to_term,
-        ]
-    )
-    if gen_report_for_file_output:
-        file_report = make_md_report(
-            config,
-            reporter,
-            stat_count_map,
-            color_policy=file_color_policy,
-            apply_ansi_escape=apply_ansi_escape_to_file,
-            md_flavor=md_flavor,
-        )
-
-    if file_report:
-        assert output_filepath
-        with open(output_filepath, "w") as f:
-            f.write(file_report)
+    pass

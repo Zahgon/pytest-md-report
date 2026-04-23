@@ -179,19 +179,19 @@ class Option(Enum):
 
     @property
     def cmdoption_str(self) -> str:
-        return "--" + self.__name.lower()
+        pass
 
     @property
     def envvar_str(self) -> str:
-        return "PYTEST_" + self.__name.replace("-", "_").upper()
+        pass
 
     @property
     def inioption_str(self) -> str:
-        return self.__name.replace("-", "_").lower()
+        pass
 
     @property
     def help_msg(self) -> str:
-        return self.__help_msg
+        pass
 
     def __init__(self, name: str, help_msg: str) -> None:
         self.__name = name.strip()
